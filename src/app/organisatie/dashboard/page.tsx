@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -184,7 +184,7 @@ export default function OrganizationDashboardPage() {
         )}
 
         <p style={{ fontSize: 13, color: '#8A9588', marginTop: 16 }}>
-          Vragen of problemen? <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a>
+          Vragen of problemen? <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a>
         </p>
       </main>
     </div>

@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+﻿import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { signPartnerToken, setPartnerCookie } from '@/lib/partner/auth'
 import bcrypt from 'bcryptjs'
@@ -29,10 +29,10 @@ export async function POST(req: NextRequest) {
           const graceEnd = new Date(partner.deactivated_at)
           graceEnd.setMonth(graceEnd.getMonth() + 3)
           if (new Date() > graceEnd) {
-            return NextResponse.json({ error: 'Dit partneraccount is beëindigd. Neem contact op met info@domuscare.be' }, { status: 403 })
+            return NextResponse.json({ error: 'Dit partneraccount is beëindigd. Neem contact op met info@startthuisverpleging.be' }, { status: 403 })
           }
         } else {
-          return NextResponse.json({ error: 'Dit account is niet actief. Neem contact op met info@domuscare.be' }, { status: 403 })
+          return NextResponse.json({ error: 'Dit account is niet actief. Neem contact op met info@startthuisverpleging.be' }, { status: 403 })
         }
       }
 
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (!member.is_active) {
-      return NextResponse.json({ error: 'Dit account is niet actief. Neem contact op met info@domuscare.be' }, { status: 403 })
+      return NextResponse.json({ error: 'Dit account is niet actief. Neem contact op met info@startthuisverpleging.be' }, { status: 403 })
     }
 
     const validMember = await bcrypt.compare(password, member.password_hash)

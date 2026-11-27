@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+﻿import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { signOfficeToken, setOfficeCookie } from '@/lib/office/auth'
 import bcrypt from 'bcryptjs'
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
 
     if (office && office.password_hash) {
       if (!office.is_active) {
-        return NextResponse.json({ error: 'Dit kantoor is niet actief. Neem contact op via info@domuscare.be.' }, { status: 403 })
+        return NextResponse.json({ error: 'Dit kantoor is niet actief. Neem contact op via info@startthuisverpleging.be.' }, { status: 403 })
       }
       const valid = await bcrypt.compare(password, office.password_hash)
       if (valid) {

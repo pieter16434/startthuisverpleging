@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import React, { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -1661,7 +1661,7 @@ export default function AdminDashboard() {
                 <p><strong style={{ color: '#2A3D2E' }}>Met toestemming (groen vinkje bij bestelling):</strong> deze klanten kozen actief voor e-mails. Je mag hen onbeperkt mailing sturen, zolang je altijd een uitschrijflink voorziet.</p>
                 <p><strong style={{ color: '#6E6B62' }}>Alle kopers (gerechtvaardigd belang):</strong> als bestaande klant mag je hen ook mailen over gelijkaardige producten/diensten — bv. nieuwe gids, kortingsactie, update. Verplicht: altijd een duidelijke uitschrijflink in de mail. Gebruik dit niet voor ongerelateerde reclame.</p>
                 <p style={{ fontSize: 12, color: '#8A9588', borderTop: '1px solid #D8D0C0', paddingTop: 8, marginTop: 4 }}>
-                  Zet in elke marketingmail: &ldquo;Wil je geen e-mails meer ontvangen? Stuur een bericht naar info@domuscare.be&rdquo; of gebruik de uitschrijflink van je e-mailtool.
+                  Zet in elke marketingmail: &ldquo;Wil je geen e-mails meer ontvangen? Stuur een bericht naar info@startthuisverpleging.be&rdquo; of gebruik de uitschrijflink van je e-mailtool.
                 </p>
               </div>
             </div>

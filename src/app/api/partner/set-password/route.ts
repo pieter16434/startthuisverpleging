@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+﻿export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import bcrypt from 'bcryptjs'
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Ongeldige of verlopen link.' }, { status: 404 })
   }
   if (new Date(partner.invite_token_expires_at) < new Date()) {
-    return NextResponse.json({ error: 'Deze link is verlopen. Vraag een nieuwe aan via info@domuscare.be.' }, { status: 410 })
+    return NextResponse.json({ error: 'Deze link is verlopen. Vraag een nieuwe aan via info@startthuisverpleging.be.' }, { status: 410 })
   }
 
   return NextResponse.json({ name: partner.name, email: partner.email })
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Ongeldige of verlopen link.' }, { status: 404 })
     }
     if (new Date(partner.invite_token_expires_at) < new Date()) {
-      return NextResponse.json({ error: 'Deze link is verlopen. Vraag een nieuwe aan via info@domuscare.be.' }, { status: 410 })
+      return NextResponse.json({ error: 'Deze link is verlopen. Vraag een nieuwe aan via info@startthuisverpleging.be.' }, { status: 410 })
     }
 
     const password_hash = await bcrypt.hash(password, 12)

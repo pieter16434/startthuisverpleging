@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+﻿export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import bcrypt from 'bcryptjs'
@@ -22,8 +22,8 @@ export async function GET(req: NextRequest) {
     .single()
 
   if (!tokenRow) return NextResponse.json({ error: 'Ongeldige link.' }, { status: 404 })
-  if (tokenRow.used_at) return NextResponse.json({ error: 'Deze link is al gebruikt. Neem contact op via info@domuscare.be.' }, { status: 410 })
-  if (new Date(tokenRow.expires_at) < new Date()) return NextResponse.json({ error: 'Deze link is verlopen. Neem contact op via info@domuscare.be.' }, { status: 410 })
+  if (tokenRow.used_at) return NextResponse.json({ error: 'Deze link is al gebruikt. Neem contact op via info@startthuisverpleging.be.' }, { status: 410 })
+  if (new Date(tokenRow.expires_at) < new Date()) return NextResponse.json({ error: 'Deze link is verlopen. Neem contact op via info@startthuisverpleging.be.' }, { status: 410 })
 
   // Haal org-info op zodat het formulier context kan tonen
   // Probeer eerst met deal2-kolommen; fallback zonder als migratie nog niet is uitgevoerd

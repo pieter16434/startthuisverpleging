@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { Suspense, useState, useEffect } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 
@@ -127,7 +127,7 @@ function OnboardingContent() {
     <>
       <h1 style={{ fontFamily: 'Georgia, serif', fontSize: 22, color: '#B65436', marginBottom: 12 }}>Link niet geldig</h1>
       <p style={{ color: '#6E6B62', fontSize: 15, marginBottom: 16 }}>{tokenError}</p>
-      <p style={{ color: '#6E6B62', fontSize: 14 }}>Neem contact op via <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a></p>
+      <p style={{ color: '#6E6B62', fontSize: 14 }}>Neem contact op via <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a></p>
     </>
   )
   if (done) return (
@@ -140,7 +140,7 @@ function OnboardingContent() {
   if (!org) return (
     <>
       <h1 style={{ fontFamily: 'Georgia, serif', fontSize: 22, color: '#B65436', marginBottom: 12 }}>Gegevens niet gevonden</h1>
-      <p style={{ color: '#6E6B62', fontSize: 15, marginBottom: 16 }}>De organisatie kon niet worden geladen. Neem contact op via <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a></p>
+      <p style={{ color: '#6E6B62', fontSize: 15, marginBottom: 16 }}>De organisatie kon niet worden geladen. Neem contact op via <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a></p>
     </>
   )
 

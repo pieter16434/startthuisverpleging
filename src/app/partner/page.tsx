@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -185,7 +185,7 @@ export default function PartnerLoginPage() {
 
         <p style={{ textAlign: 'center', fontSize: 13, color: '#6E6B62', marginTop: 24 }}>
           Problemen?{' '}
-          <a href="mailto:info@domuscare.be?subject=Partner%20portaal%20probleem" style={{ color: '#B65436' }}>
+          <a href="mailto:info@startthuisverpleging.be?subject=Partner%20portaal%20probleem" style={{ color: '#B65436' }}>
             Stuur ons een mail
           </a>
         </p>

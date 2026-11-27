@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -65,7 +65,7 @@ export default function OrganizationLoginPage() {
           </p>
         </div>
         <p style={{ textAlign: 'center', fontSize: 13, color: '#6E6B62', marginTop: 24 }}>
-          Problemen? <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>Stuur ons een mail</a>
+          Problemen? <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>Stuur ons een mail</a>
         </p>
       </div>
     </div>

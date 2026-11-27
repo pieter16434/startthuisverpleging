@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import {
   Document, Page, Text, View, StyleSheet, renderToBuffer,
 } from '@react-pdf/renderer'
@@ -223,7 +223,7 @@ function InvoiceDocument({ data }: { data: InvoiceData }) {
             <Text style={s.partyLine}>3511 Kuringen, België</Text>
             <Text style={s.partyMuted}>KBO: 1023728595</Text>
             <Text style={s.partyMuted}>Vrijgesteld van btw</Text>
-            <Text style={s.partyMuted}>info@domuscare.be</Text>
+            <Text style={s.partyMuted}>info@startthuisverpleging.be</Text>
           </View>
           <View style={s.partyBlock}>
             <Text style={s.partyLabel}>Klant</Text>
@@ -282,7 +282,7 @@ function InvoiceDocument({ data }: { data: InvoiceData }) {
         {/* Footer */}
         <View style={s.footer}>
           <Text style={s.footerText}>Vitalion Ascent BV · KBO 1023728595 · Elfenbergstraat 31, 3511 Kuringen</Text>
-          <Text style={s.footerText}>info@domuscare.be</Text>
+          <Text style={s.footerText}>info@startthuisverpleging.be</Text>
         </View>
 
       </Page>

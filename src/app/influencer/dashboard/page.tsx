@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -84,7 +84,7 @@ export default function InfluencerDashboard() {
           <div style={{ background: '#FEF3E2', border: '1px solid #F5C6C0', borderRadius: 10, padding: '14px 20px', marginBottom: 24, fontSize: 14, color: '#B65436' }}>
             <strong>Samenwerking beëindigd</strong> — je portaal en kortingscode blijven nog actief tot{' '}
             <strong>{graceEnd?.toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' })}</strong>.
-            Daarna werkt je code niet meer. Neem contact op via <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a> bij vragen.
+            Daarna werkt je code niet meer. Neem contact op via <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a> bij vragen.
           </div>
         )}
 
@@ -177,7 +177,7 @@ export default function InfluencerDashboard() {
         </div>
 
         <p style={{ fontSize: 12, color: '#8A9588', marginTop: 16, textAlign: 'center' }}>
-          Vragen over uitbetaling? Stuur een bericht naar <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a>
+          Vragen over uitbetaling? Stuur een bericht naar <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a>
         </p>
       </main>
     </div>

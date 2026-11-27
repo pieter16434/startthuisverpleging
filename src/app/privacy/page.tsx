@@ -1,4 +1,4 @@
-import Link from 'next/link'
+﻿import Link from 'next/link'
 
 export const metadata = {
   title: 'Privacybeleid — startthuisverpleging',
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <h2 style={{ fontSize: 18, marginTop: 32, marginBottom: 8 }}>1. Verantwoordelijke voor de verwerking</h2>
       <p>
         <strong>Vitalion Ascent BV</strong>, handelend onder de naam <em>startthuisverpleging</em><br />
-        E-mail: <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a>
+        E-mail: <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a>
       </p>
 
       <h2 style={{ fontSize: 18, marginTop: 32, marginBottom: 8 }}>2. Welke gegevens verzamelen wij?</h2>
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
       <p>De verwerking is gebaseerd op:</p>
       <ul style={{ paddingLeft: 20, marginTop: 8 }}>
         <li><strong>Uitvoering van een overeenkomst</strong> (art. 6.1.b AVG) — voor de verwerking van uw aankoop en levering van het product</li>
-        <li><strong>Toestemming</strong> (art. 6.1.a AVG) — voor e-mailmarketing. U kunt uw toestemming op elk moment intrekken via <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a> of via de uitschrijflink in onze e-mails.</li>
+        <li><strong>Toestemming</strong> (art. 6.1.a AVG) — voor e-mailmarketing. U kunt uw toestemming op elk moment intrekken via <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a> of via de uitschrijflink in onze e-mails.</li>
         <li><strong>Gerechtvaardigd belang</strong> (art. 6.1.f AVG) — voor klantencommunicatie aan bestaande klanten over gelijkaardige producten en diensten</li>
       </ul>
 
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
         <li>Overdraagbaarheid van uw gegevens</li>
       </ul>
       <p style={{ marginTop: 12 }}>
-        Stuur een e-mail naar <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a> om een recht uit te oefenen. Wij reageren binnen 30 dagen.
+        Stuur een e-mail naar <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a> om een recht uit te oefenen. Wij reageren binnen 30 dagen.
       </p>
 
       <h2 style={{ fontSize: 18, marginTop: 32, marginBottom: 8 }}>8. Cookies</h2>

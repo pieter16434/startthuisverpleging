@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+﻿import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { signOrganizationToken, setOrganizationCookie } from '@/lib/organization/auth'
 import bcrypt from 'bcryptjs'
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Ongeldig e-mailadres of wachtwoord' }, { status: 401 })
     }
     if (!org.is_active) {
-      return NextResponse.json({ error: 'Dit account is niet actief. Neem contact op via info@domuscare.be.' }, { status: 403 })
+      return NextResponse.json({ error: 'Dit account is niet actief. Neem contact op via info@startthuisverpleging.be.' }, { status: 403 })
     }
 
     const valid = await bcrypt.compare(password, org.password_hash)

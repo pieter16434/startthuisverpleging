@@ -25,11 +25,11 @@
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Gids — Zelfstandig thuisverpleegkundige worden in Vlaanderen",
-  "description": "Het complete stappenplan om als zelfstandig thuisverpleegkundige te starten in Vlaanderen. 27 pagina's, 10 hoofdstukken, twee trajecten, vier routes. Met persoonlijk codeboekje per koper.",
+  "description": "Het complete stappenplan om als zelfstandig thuisverpleegkundige te starten in Vlaanderen. 31 pagina's, 10 hoofdstukken, twee trajecten, vier routes. Met persoonlijk codeboekje per koper.",
   "brand": { "@type": "Brand", "name": "startthuisverpleging" },
   "offers": {
     "@type": "Offer",
-    "price": "50.00",
+    "price": "45.00",
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock",
     "url": "https://www.startthuisverpleging.be/"
@@ -41,7 +41,8 @@
 <link rel="apple-touch-icon" href="/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/scrollcraft.css" />
 <style>
   :root {
     --cream: #F1ECE0;
@@ -54,16 +55,26 @@
     --green-dark: #1C2A20;
     --clay: #B65436;
     --clay-dark: #983F25;
+    --clay-soft: #F9EDE8;
+    --green-tint: rgba(42,61,46,0.07);
     --sage: #8A9588;
     --line: #D8D0C0;
     --butter: #E8D08A;
 
     --font-display: "Fraunces", Georgia, serif;
-    --font-body: "Bricolage Grotesque", -apple-system, system-ui, sans-serif;
+    --font-body: "DM Sans", -apple-system, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
     --max: 1280px;
     --pad: clamp(20px, 4vw, 56px);
+
+    /* ScrollCraft brand tokens */
+    --sc-canvas: var(--surface);
+    --sc-surface: var(--cream);
+    --sc-ink: var(--ink);
+    --sc-ink-soft: var(--ink-soft);
+    --sc-accent: var(--clay);
+    --sc-accent-ink: var(--green);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,7 +86,7 @@
     background: var(--cream);
     color: var(--ink);
     font-size: 17px;
-    line-height: 1.55;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
@@ -237,14 +248,14 @@
     line-height: 0.96;
     letter-spacing: -0.035em;
     color: var(--green);
-    font-variation-settings: "SOFT" 30, "opsz" 144;
+    font-variation-settings: "SOFT" 0, "opsz" 72;
     max-width: 16ch;
   }
   h1.hero-title em {
     font-style: italic;
     font-weight: 300;
     color: var(--clay);
-    font-variation-settings: "SOFT" 100, "opsz" 144;
+    font-variation-settings: "SOFT" 20, "opsz" 72;
   }
   .hero-sub {
     margin-top: 32px;
@@ -351,7 +362,7 @@
   }
 
   /* ============ SECTION ATOMS ============ */
-  section.section { padding: clamp(70px, 9vw, 140px) 0; position: relative; }
+  section.section { padding: clamp(90px, 10vw, 160px) 0; position: relative; }
   .section-num {
     font-family: var(--font-mono);
     font-size: 12px;
@@ -435,7 +446,7 @@
   .benefit {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 16px;
     padding: 36px;
     transition: all 0.3s ease;
     position: relative;
@@ -707,7 +718,7 @@
   .path-block {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 16px;
     padding: 32px;
     position: relative;
   }
@@ -988,8 +999,145 @@
     line-height: 1.55;
   }
 
+  /* ============ HERO EXTRAS ============ */
+  .hero-attribution {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--ink-mute);
+    font-style: italic;
+    letter-spacing: 0.01em;
+  }
+  .payment-trust {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--ink-mute);
+    flex-wrap: wrap;
+  }
+  .payment-trust .pt-badges {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* ============ HERO BULLETS ============ */
+  .hero-bullets {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .hb-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--clay);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ============ MODAL TRUST BLOCK ============ */
+  .co-trust-block {
+    margin: 16px 0 12px;
+    padding: 14px 16px;
+    background: #F7F3EA;
+    border: 1px solid #D8D0C0;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .co-trust-item {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .co-trust-pay {
+    font-size: 12px;
+    color: var(--ink-mute);
+    padding-top: 7px;
+    border-top: 1px solid #D8D0C0;
+  }
+
+  /* ============ MOBILE STICKY BAR ============ */
+  .mobile-sticky {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: var(--green);
+    padding: 12px 20px;
+    box-shadow: 0 -2px 16px rgba(26,26,23,0.18);
+  }
+  .mobile-sticky.visible { display: flex; }
+  .mobile-sticky-btn {
+    width: 100%;
+    background: var(--butter);
+    color: var(--green-dark);
+    border: none;
+    border-radius: 100px;
+    padding: 14px 24px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  @media (min-width: 780px) { .mobile-sticky { display: none !important; } }
+
   /* ============ AUTHOR TIMELINE ============ */
   .author-bg { background: var(--cream-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .author-photo-wrap {
+    margin-top: 20px;
+    margin-bottom: 48px;
+    position: relative;
+    display: inline-block;
+    max-width: 540px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px -8px rgba(26,26,23,0.18);
+  }
+  .author-photo-wrap img {
+    width: 100%;
+    display: block;
+    border-radius: 16px;
+  }
+  .author-labels {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 24px 20px;
+    background: linear-gradient(to top, rgba(26,26,23,0.72) 0%, transparent 100%);
+  }
+  .author-label {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .author-label span {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+  }
   .timeline {
     margin-top: 40px;
     border-left: 1px solid var(--line);
@@ -1584,16 +1732,11 @@
   }
   .lb-inner strong { color: var(--butter); font-weight: 500; }
   .lb-dot {
-    width: 8px; height: 8px;
+    width: 6px; height: 6px;
     background: var(--butter);
     border-radius: 50%;
-    box-shadow: 0 0 0 4px rgba(232,208,138,0.18);
     flex-shrink: 0;
-    animation: pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+    opacity: 0.75;
   }
 
   /* ============ WAITLIST FORM ============ */
@@ -1736,11 +1879,17 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
   // Pixel laadt alleen met cookietoestemming — zie __grantCookieConsent() hieronder
 }(window, document, 'ttq');
 </script>
+<script src="/scrollcraft.js" defer></script>
+<script>
+  window.addEventListener('load', function() {
+    if (window.ScrollCraft) ScrollCraft.mount(document);
+  });
+</script>
 </head>
 <body>
 
 <!-- ==================== COOKIEBANNER ==================== -->
-<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#2A3D2E;color:#F7F3EA;padding:14px 20px;gap:14px;font-family:'Bricolage Grotesque',-apple-system,sans-serif;font-size:14px;line-height:1.5;box-shadow:0 -2px 12px rgba(0,0,0,0.18);">
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#2A3D2E;color:#F7F3EA;padding:14px 20px;gap:14px;font-family:'DM Sans',-apple-system,sans-serif;font-size:14px;line-height:1.5;box-shadow:0 -2px 12px rgba(0,0,0,0.18);">
   <div style="max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
     <p style="margin:0;flex:1;min-width:200px;">We gebruiken tracking om te meten welke inhoud helpt. Ga je akkoord?</p>
     <div style="display:flex;gap:8px;flex-shrink:0;">
@@ -1862,14 +2011,28 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- ==================== HERO ==================== -->
 <section class="hero">
   <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Voor wie zelfstandig wil worden in Vlaanderen</div>
-      <h1 class="hero-title">
-        Verzorgen leerde je op school. <em>De rest</em> leer je hier.
+    <div class="reveal" data-sc-in>
+      <div class="eyebrow">Verzorgen leerde je op school. De rest staat hier.</div>
+      <h1 class="hero-title" data-sc-kinetic="lines">
+        Zelfstandig thuisverpleegkundige worden in Vlaanderen, <em>stap voor stap</em> en in de juiste volgorde.
       </h1>
       <p class="hero-sub">
-        Het complete stappenplan om als zelfstandig thuisverpleegkundige te starten — geschreven door twee verpleegkundigen die het in 2024 zelf deden, met alle administratieve fouten erbij.
+        Het stappenplan dat wij in 2024 zelf misten. Voor wie net afgestudeerd is én voor wie vanuit loondienst in bijberoep wil starten. Geschreven door Pieter Vanermen en Jonas Piron, thuisverpleegkundigen in Limburg (Domus Care).
       </p>
+      <div class="hero-bullets">
+        <div class="hero-bullet">
+          <svg class="hb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span>RIZIV-nummer, sociaal fonds en structuur — in de juiste volgorde</span>
+        </div>
+        <div class="hero-bullet">
+          <svg class="hb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4m0 4h.01M12 2a10 10 0 110 20A10 10 0 0112 2z"/></svg>
+          <span>Persoonlijk codeboekje met ≈ €255 aan kortingen bij lokale partners</span>
+        </div>
+        <div class="hero-bullet">
+          <svg class="hb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+          <span>Officiële factuur — aftrekbaar als beroepskost</span>
+        </div>
+      </div>
 
       <!-- ===== Traject toggle ===== -->
       <div class="traject-block">
@@ -1906,10 +2069,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
       <!-- Bestel direct -->
       <div style="margin-top:28px;">
-        <button class="wl-btn" id="hero-bestel-btn" onclick="openModal()">Bestel nu — €45 <span class="arrow">→</span></button>
+        <button class="wl-btn" id="hero-bestel-btn" onclick="openModal()">Bestel de gids — €45 <span class="arrow">→</span></button>
         <div class="wl-note" style="margin-top:12px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-          <span id="hero-price-note">Introductieprijs €45 t.e.m. 31 dec 2026 · 30 dagen geld-terug-garantie</span>
+          <span id="hero-price-note">Introductieprijs t.e.m. 31 december, daarna €85 · PDF binnen ± 5 minuten in je mailbox · 30 dagen geld terug zolang je nog geen partnercode gebruikte</span>
+        </div>
+        <div class="payment-trust">
+          <span>Veilig betalen via</span>
+          <span class="pt-badges">Bancontact · Visa · Mastercard</span>
+          <span>via Mollie · officiële factuur inbegrepen</span>
         </div>
       </div>
 
@@ -1932,18 +2100,18 @@ document.addEventListener('DOMContentLoaded', function() {
         Je weet hoe je een wonde verzorgt, een katheter plaatst, een patiënt rustig krijgt. Maar zodra je zelfstandig wil starten, sta je plots voor een muur van administratie waar geen enkele opleiding je op voorbereidt.
       </p>
     </div>
-    <div class="pain-grid">
-      <div class="pain">
+    <div class="pain-grid" data-sc-stagger="80">
+      <div class="pain" data-sc-in>
         <div class="pain-num">i.</div>
         <h3>Onoverzichtelijke administratie</h3>
         <p>RIZIV-nummer aanvragen, je inschrijven bij de Kruispuntbank van Ondernemingen, kiezen tussen vijf sociaal verzekeringsfondsen, een professionele bankrekening openen. Waar begin je, in welke volgorde?</p>
       </div>
-      <div class="pain">
+      <div class="pain" data-sc-in>
         <div class="pain-num">ii.</div>
         <h3>Verkeerde keuzes kosten je duizenden</h3>
         <p>Het foute fonds. Een verzekering die niet past. De verkeerde software gekozen. Eén beginnersfout loopt makkelijk op tot honderden of duizenden euro's in je eerste jaar — geld dat je net het hardst nodig hebt.</p>
       </div>
-      <div class="pain">
+      <div class="pain" data-sc-in>
         <div class="pain-num">iii.</div>
         <h3>Niemand om bij aan te kloppen</h3>
         <p>Collega's hebben geen tijd om je alles uit te leggen. Forums zitten vol verouderde info. En elke regio heeft net iets andere gewoontes. Uiteindelijk doe je het alleen — en betaal je daarvoor.</p>
@@ -1965,8 +2133,8 @@ document.addEventListener('DOMContentLoaded', function() {
       </p>
     </div>
 
-    <div class="benefits-grid">
-      <div class="benefit benefit-1">
+    <div class="benefits-grid" data-sc-stagger="80">
+      <div class="benefit benefit-1" data-sc-in data-sc-tilt="4">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <div class="benefit-tag">Hoofddocument · PDF</div>
         <h3>Het stappenplan, A tot Z.</h3>
@@ -1975,7 +2143,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <p style="margin-top:10px;font-family:var(--font-display);font-style:italic;color:var(--green);font-size:16px;"><span id="benefit-price-catchline">€45</span> voor weken — soms maanden — van tijd gewonnen.</p>
       </div>
 
-      <div class="benefit benefit-2">
+      <div class="benefit benefit-2" data-sc-in data-sc-tilt="4">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8M8 8l8 8"/></svg>
         <div class="benefit-tag">Persoonlijk document · PDF</div>
         <h3>Jouw kortingscodes.</h3>
@@ -1983,14 +2151,14 @@ document.addEventListener('DOMContentLoaded', function() {
         <p style="margin-top:10px;font-size:13px;color:var(--ink-mute);">Partners betalen een activatievergoeding voor elke doorverwezen klant via jouw code.</p>
       </div>
 
-      <div class="benefit benefit-3">
+      <div class="benefit benefit-3" data-sc-in data-sc-tilt="4">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
         <div class="benefit-tag">Per provincie</div>
         <h3>Lokaal, niet generiek.</h3>
         <p>Per provincie selecteren we partners die jouw regio kennen. Geen Brusselse boekhouder voor iemand uit Limburg. Geen West-Vlaamse verzekeraar voor iemand uit Antwerpen.</p>
       </div>
 
-      <div class="benefit benefit-4">
+      <div class="benefit benefit-4" data-sc-in data-sc-tilt="4">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         <div class="benefit-tag">30 dagen garantie</div>
         <h3>Niet wat je verwachtte? Geld terug.</h3>
@@ -2084,7 +2252,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <p class="mistakes-foot">
-      Eén van deze drie fouten vermijden, en de gids heeft zichzelf <strong>4× terugbetaald</strong>.
+      Eén van deze drie fouten vermijden, en je hebt de kostprijs van de gids al terugverdiend.
     </p>
     <div style="text-align:center;margin-top:36px;">
       <button onclick="openModal()" style="background:none;border:1.5px solid rgba(247,243,234,0.4);color:var(--cream-soft);border-radius:8px;padding:12px 28px;font-size:15px;font-family:var(--font-body);cursor:pointer;font-weight:600;">Bestel nu — €<span class="dyn-price">45</span> →</button>
@@ -2096,11 +2264,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <section class="section">
   <div class="wrap">
     <div class="preview-grid">
-      <div class="preview-card">
+      <div class="preview-card" data-sc-reveal="up">
         <div class="pv-pgn">Fragment · Pagina 20</div>
         <div class="pv-chapnum">0 6 · G E L D</div>
         <div class="pv-chaptitle">Financiële structuur & RIZIV-premies</div>
-        <p class="pv-intro">Hoe stromen je inkomsten binnen, welke premies kun je verwachten en wat mag je aftrekken? Een helder overzicht voor 2025.</p>
+        <p class="pv-intro">Hoe stromen je inkomsten binnen, welke premies kun je verwachten en wat mag je aftrekken? Een helder overzicht voor 2026.</p>
         <div class="pv-table">
           <div class="pv-row head">
             <div>Vergoeding / premie</div>
@@ -2139,21 +2307,21 @@ document.addEventListener('DOMContentLoaded', function() {
         <p>
           Per hoofdstuk vind je tabellen, checklists, en aan het einde van elk deel de eerstvolgende concrete stap. Geen huiswerk zonder antwoord.
         </p>
-        <div class="preview-stats">
-          <div class="ps-item">
-            <div class="ps-num">31</div>
+        <div class="preview-stats" data-sc-stagger="80">
+          <div class="ps-item" data-sc-in>
+            <div class="ps-num" data-sc-count="0 31">31</div>
             <div class="ps-label">pagina's, dicht beschreven</div>
           </div>
-          <div class="ps-item">
-            <div class="ps-num">10</div>
+          <div class="ps-item" data-sc-in>
+            <div class="ps-num" data-sc-count="0 10">10</div>
             <div class="ps-label">hoofdstukken</div>
           </div>
-          <div class="ps-item">
-            <div class="ps-num">2026</div>
+          <div class="ps-item" data-sc-in>
+            <div class="ps-num" data-sc-count="2020 2026">2026</div>
             <div class="ps-label">regelgeving</div>
           </div>
-          <div class="ps-item">
-            <div class="ps-num">4</div>
+          <div class="ps-item" data-sc-in>
+            <div class="ps-num" data-sc-count="0 4">4</div>
             <div class="ps-label">trajecten beschreven</div>
           </div>
         </div>
@@ -2279,7 +2447,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="calc-result">
           <div class="calc-result-label">Geschatte eenmalige besparing</div>
           <div class="calc-amount" id="calcAmount"><span class="currency">€</span>255</div>
-          <div class="calc-roi" id="calcRoi">↑ 3× terugverdiend op je €85 investering</div>
+          <div class="calc-roi" id="calcRoi">↑ 5.7× terugverdiend op je €45 investering</div>
           <p class="calc-foot">Schatting op basis van gemiddelde partnerkortingen bij eerste activering. Reële besparing hangt af van welke diensten je afneemt en bij welke partner.</p>
         </div>
       </div>
@@ -2322,6 +2490,20 @@ document.addEventListener('DOMContentLoaded', function() {
       <p class="section-lede">
         Wij zijn begonnen waar jij nu staat. Dit is de gids die we onszelf in ons laatste schooljaar al hadden willen lezen — uitgeschreven nadat we drie jaar lang fouten maakten, dingen opnieuw deden en op het einde een werkende praktijk neerzetten.
       </p>
+    </div>
+
+    <div class="author-photo-wrap" data-sc-in>
+      <img src="/pieter-jonas.jpg" alt="Pieter Vanermen (links) en Jonas Piron (rechts), thuisverpleegkundigen bij Domus Care in Limburg" />
+      <div class="author-labels">
+        <div class="author-label">
+          Pieter Vanermen
+          <span>Links op de foto</span>
+        </div>
+        <div class="author-label" style="text-align:right;">
+          Jonas Piron
+          <span>Rechts op de foto</span>
+        </div>
+      </div>
     </div>
 
     <div class="timeline">
@@ -2489,7 +2671,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="price-amount"><span class="currency">€</span><span id="price-amount-num">45</span></div>
           <div class="price-meta" id="price-meta-text">Introductieprijs t.e.m. 31 dec 2026 · <s style="opacity:0.6;">normaal €85</s></div>
           <div id="price-info-box" style="margin:10px 0 0;padding:10px 14px;background:rgba(232,208,138,0.15);border-radius:8px;font-size:12px;color:rgba(255,255,255,0.8);line-height:1.5;text-align:left;">
-            ℹ️ De lagere prijs is omdat we nog niet in elke provincie lokale partners hebben. Zodra het netwerk volledig is, stijgt de prijs naar €85. Wie nu koopt, houdt de introductieprijs.
+            De gids kost €45 t.e.m. 31 december 2026. Vanaf 1 januari is de prijs €85. Wie nu koopt, betaalt €45 en krijgt alle updates en het volledige codeboekje.
           </div>
 
           <!-- Bestel nu knop → opent checkout modal -->
@@ -2499,6 +2681,9 @@ document.addEventListener('DOMContentLoaded', function() {
           <p class="guarantee" style="margin-top:12px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             30 dagen geld-terug-garantie
+          </p>
+          <p style="margin-top:14px;font-size:13px;color:rgba(247,243,234,0.65);text-align:center;">
+            Nog niet zeker? <a href="#opstartcheck" style="color:rgba(232,208,138,0.9);text-decoration:underline;text-underline-offset:2px;">Begin gratis met de Opstartcheck →</a>
           </p>
 
         </div>
@@ -2580,6 +2765,7 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
       <div class="foot-col">
         <h5>Contact</h5>
+        <a href="mailto:info@startthuisverpleging.be">info@startthuisverpleging.be</a>
         <a href="#" data-action="open-refund-modal">Geld terug aanvragen</a>
         <a href="/privacy">Privacybeleid</a>
         <a href="/voorwaarden">Algemene voorwaarden</a>
@@ -2673,14 +2859,16 @@ document.addEventListener('DOMContentLoaded', function() {
         </label>
       </div>
 
+      <div class="co-trust-block">
+        <div class="co-trust-item">✓ Je PDF + persoonlijk codeboekje binnen ± 5 minuten in je mailbox</div>
+        <div class="co-trust-item">✓ Officiële factuur van Vitalion Ascent BV (BE 1023.728.595)</div>
+        <div class="co-trust-item">✓ 30 dagen geld terug, zolang je nog geen partnercode hebt geactiveerd</div>
+        <div class="co-trust-pay">Betaal veilig met Bancontact, Visa of Mastercard via Mollie</div>
+      </div>
       <div class="co-error" id="co-error"></div>
       <button type="submit" class="co-submit" id="co-submit-btn">
-        Betaal €45 — Ga naar betaling →
+        Betaal €45 met Bancontact of kaart
       </button>
-      <p class="co-security">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-        Veilige betaling via Mollie · Bancontact, Visa, Mastercard
-      </p>
     </form>
   </div>
 </div>
@@ -2844,7 +3032,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setHtml('price-meta-text',     'Standaardprijs');
     setTxt ('open-checkout-text',  `Bestel nu — €${BASE_DISP}`);
     setHtml('co-label-div',        `Bestelling · <strong style="color:#2A3D2E;">€${BASE_DISP}</strong>`);
-    setTxt ('co-submit-btn',       `Betaal €${BASE_DISP} — Ga naar betaling →`);
+    setTxt ('co-submit-btn',       `Betaal €${BASE_DISP} met Bancontact of kaart`);
     setTxt ('benefit-price-catchline', `€${BASE_DISP}`);
     setHtml('price-list-item',     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> €${BASE_DISP} — inclusief codeboek en 30 dagen garantie`);
     hide   ('price-info-box');
@@ -2905,7 +3093,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const calcOpts = document.querySelectorAll(".calc-opt");
   const calcAmount = document.getElementById("calcAmount");
   const calcRoi = document.getElementById("calcRoi");
-  const PRICE = 85;
+  const PRICE = 45;
 
   function recalcCalc() {
     if (!calcAmount) return;
@@ -2919,7 +3107,7 @@ document.addEventListener('DOMContentLoaded', function() {
       calcRoi.style.opacity = 0.5;
     } else {
       const x = (total / PRICE).toFixed(1);
-      calcRoi.innerHTML = `↑ ${x}× terugverdiend op je €85 investering`;
+      calcRoi.innerHTML = `↑ ${x}× terugverdiend op je €${PRICE} investering`;
       calcRoi.style.opacity = 1;
     }
   }
@@ -2972,7 +3160,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById("co-coupon-row").classList.remove("open");
     document.getElementById("co-coupon-msg").className = "co-coupon-msg";
     document.getElementById("co-coupon-msg").textContent = "";
-    submitBtn.textContent = `Betaal €${BASE_DISP} — Ga naar betaling →`;
+    submitBtn.textContent = `Betaal €${BASE_DISP} met Bancontact of kaart`;
     coLabel.innerHTML = IS_INTRO
       ? 'Bestelling · <s style="opacity:0.55;font-size:13px;">€85</s> <strong style="color:#2A3D2E;">€45</strong> introductieprijs'
       : `Bestelling · <strong style="color:#2A3D2E;">€${BASE_DISP}</strong>`;
@@ -3031,7 +3219,7 @@ document.addEventListener('DOMContentLoaded', function() {
         input.style.borderColor = "var(--green)";
         msg.className = "co-coupon-msg ok";
         msg.textContent = `✓ ${pct}% korting toegepast — je betaalt €${priceDisp}`;
-        submitBtn.textContent = `Betaal €${priceDisp} — Ga naar betaling →`;
+        submitBtn.textContent = `Betaal €${priceDisp} met Bancontact of kaart`;
         coLabel.innerHTML = `Bestelling · <s style="opacity:0.55;font-size:13px;">€${BASE_DISP}</s> <strong style="color:#2A3D2E;">€${priceDisp}</strong> <span style="background:#2A3D2E;color:#E8D08A;font-size:10px;padding:2px 7px;border-radius:4px;margin-left:4px;font-family:var(--font-mono);">${code} −${pct}%</span>`;
       } else {
         discountApplied = false;
@@ -3039,7 +3227,7 @@ document.addEventListener('DOMContentLoaded', function() {
         input.style.borderColor = "#fecaca";
         msg.className = "co-coupon-msg err";
         msg.textContent = "Ongeldige kortingscode";
-        submitBtn.textContent = `Betaal €${BASE_DISP} — Ga naar betaling →`;
+        submitBtn.textContent = `Betaal €${BASE_DISP} met Bancontact of kaart`;
       }
     } catch {
       msg.className = "co-coupon-msg err";
@@ -3132,7 +3320,7 @@ document.addEventListener('DOMContentLoaded', function() {
       errorBox.textContent = err.message || "Er ging iets mis. Probeer opnieuw.";
       errorBox.className = "co-error visible";
       submitBtn.disabled = false;
-      submitBtn.textContent = discountApplied ? `Betaal €${DISC_DISP} — Ga naar betaling →` : `Betaal €${BASE_DISP} — Ga naar betaling →`;
+      submitBtn.textContent = discountApplied ? `Betaal €${DISC_DISP} met Bancontact of kaart` : `Betaal €${BASE_DISP} met Bancontact of kaart`;
     }
   });
 
@@ -3175,7 +3363,7 @@ document.addEventListener('DOMContentLoaded', function() {
       } catch (err) {
         btn.disabled = false;
         btn.innerHTML = originalText;
-        alert("Er ging iets mis — probeer het opnieuw of mail hallo@startthuisverpleging.be");
+        alert("Er ging iets mis — probeer het opnieuw of mail info@startthuisverpleging.be");
       }
     });
   });
@@ -3316,7 +3504,7 @@ document.addEventListener('DOMContentLoaded', function() {
           throw new Error("Server error");
         }
       } catch {
-        errorBox.textContent = "Er ging iets mis. Probeer opnieuw of mail hallo@startthuisverpleging.be";
+        errorBox.textContent = "Er ging iets mis. Probeer opnieuw of mail info@startthuisverpleging.be";
         errorBox.classList.add("visible");
         btn.disabled = false;
         btn.textContent = "Stuur aanvraag →";
@@ -3393,6 +3581,34 @@ document.addEventListener('DOMContentLoaded', function() {
       submitEl.textContent = 'Stuur mij de Opstartcheck →';
     }
   }
+</script>
+
+<!-- ==================== MOBILE STICKY BAR ==================== -->
+<div class="mobile-sticky" id="mobile-sticky" aria-hidden="true">
+  <button class="mobile-sticky-btn" onclick="openModal()">Bestel de gids — €45</button>
+</div>
+<script>
+(function() {
+  var hero = document.querySelector(".hero");
+  var bar  = document.getElementById("mobile-sticky");
+  if (!hero || !bar) return;
+  var shown = false;
+  function checkScroll() {
+    if (window.innerWidth >= 780) return;
+    var rect = hero.getBoundingClientRect();
+    if (rect.bottom < 0 && !shown) {
+      shown = true;
+      bar.classList.add("visible");
+      bar.removeAttribute("aria-hidden");
+    } else if (rect.bottom >= 0 && shown) {
+      shown = false;
+      bar.classList.remove("visible");
+      bar.setAttribute("aria-hidden", "true");
+    }
+  }
+  window.addEventListener("scroll", checkScroll, { passive: true });
+  checkScroll();
+})();
 </script>
 
 </body>

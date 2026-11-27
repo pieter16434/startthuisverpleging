@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -165,7 +165,7 @@ export default function PartnerDashboardPage() {
             )}
           </div>
           <p style={{ fontSize: 13, color: '#8A9588', marginTop: 20 }}>
-            Vragen? <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a>
+            Vragen? <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a>
           </p>
         </main>
       </div>
@@ -357,8 +357,8 @@ export default function PartnerDashboardPage() {
             </p>
             <div style={{ marginTop: 24, paddingTop: 20, borderTop: '1px solid #D8D0C0' }}>
               <p style={{ fontSize: 13, color: '#6E6B62', marginBottom: 4 }}>Vragen of wijzigingen?</p>
-              <a href="mailto:info@domuscare.be" style={{ color: '#B65436', fontSize: 14 }}>
-                info@domuscare.be
+              <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436', fontSize: 14 }}>
+                info@startthuisverpleging.be
               </a>
             </div>
           </div>

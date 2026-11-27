@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+﻿export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import bcrypt from 'bcryptjs'
@@ -17,8 +17,8 @@ export async function GET(req: NextRequest) {
     .single()
 
   if (!data) return NextResponse.json({ error: 'Ongeldige link.' }, { status: 404 })
-  if (data.used_at) return NextResponse.json({ error: 'Deze link is al gebruikt. Neem contact op via info@domuscare.be.' }, { status: 410 })
-  if (new Date(data.expires_at) < new Date()) return NextResponse.json({ error: 'Deze link is verlopen (geldig 7 dagen). Neem contact op via info@domuscare.be.' }, { status: 410 })
+  if (data.used_at) return NextResponse.json({ error: 'Deze link is al gebruikt. Neem contact op via info@startthuisverpleging.be.' }, { status: 410 })
+  if (new Date(data.expires_at) < new Date()) return NextResponse.json({ error: 'Deze link is verlopen (geldig 7 dagen). Neem contact op via info@startthuisverpleging.be.' }, { status: 410 })
 
   return NextResponse.json({ ok: true })
 }

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { Suspense, useState, useEffect } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 
@@ -110,7 +110,7 @@ function OnboardingContent() {
       <h1 style={{ fontFamily: 'Georgia, serif', fontSize: 22, color: '#B65436', marginBottom: 12 }}>Link niet geldig</h1>
       <p style={{ color: '#6E6B62', fontSize: 15, lineHeight: 1.6, marginBottom: 16 }}>{tokenError}</p>
       <p style={{ color: '#6E6B62', fontSize: 14 }}>
-        Neem contact op via <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a>
+        Neem contact op via <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a>
       </p>
     </>
   )

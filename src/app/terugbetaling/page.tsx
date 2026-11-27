@@ -1,4 +1,4 @@
-import Link from 'next/link'
+﻿import Link from 'next/link'
 
 export const metadata = {
   title: 'Terugbetalingsbeleid — startthuisverpleging',
@@ -19,7 +19,7 @@ export default function TerugbetalingPage() {
 
       <h2 style={{ fontSize: 18, marginTop: 32, marginBottom: 8 }}>Hoe een terugbetaling aanvragen?</h2>
       <ol style={{ paddingLeft: 20, marginTop: 8 }}>
-        <li>Vul het formulier in via de knop onderaan deze pagina (of stuur een e-mail naar <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a>)</li>
+        <li>Vul het formulier in via de knop onderaan deze pagina (of stuur een e-mail naar <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a>)</li>
         <li>Vermeld het e-mailadres waarmee u besteld heeft</li>
         <li>Geef optioneel aan wat u anders had verwacht — dit helpt ons de gids te verbeteren</li>
       </ol>
@@ -39,7 +39,7 @@ export default function TerugbetalingPage() {
 
       <h2 style={{ fontSize: 18, marginTop: 32, marginBottom: 8 }}>Contact</h2>
       <p>
-        Vragen? Stuur een e-mail naar <a href="mailto:info@domuscare.be" style={{ color: '#B65436' }}>info@domuscare.be</a>. Wij reageren doorgaans binnen 1 werkdag.
+        Vragen? Stuur een e-mail naar <a href="mailto:info@startthuisverpleging.be" style={{ color: '#B65436' }}>info@startthuisverpleging.be</a>. Wij reageren doorgaans binnen 1 werkdag.
       </p>
 
       <hr style={{ marginTop: 48, borderColor: '#D8D0C0' }} />
