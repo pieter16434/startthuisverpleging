@@ -1890,8 +1890,19 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     if (window.ScrollCraft) ScrollCraft.mount(document);
   });
 </script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N4TW8KVW');</script>
+<!-- End Google Tag Manager -->
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4TW8KVW"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- ==================== COOKIEBANNER ==================== -->
 <div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#2A3D2E;color:#F7F3EA;padding:14px 20px;gap:14px;font-family:'DM Sans',-apple-system,sans-serif;font-size:14px;line-height:1.5;box-shadow:0 -2px 12px rgba(0,0,0,0.18);">
@@ -3332,6 +3343,14 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Onbekende fout");
+      // GTM — conversie-event bij succesvolle betaalinitiatie
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'begin_checkout',
+        value: appliedFixedPrice != null ? (appliedFixedPrice / 100) : discountApplied ? (parseFloat(DISC_DISP) || 36) : (parseFloat(BASE_DISP) || 45),
+        currency: 'EUR',
+        discount_code: appliedCode || undefined,
+      });
       window.location.href = data.payment_url;
     } catch (err) {
       errorBox.textContent = err.message || "Er ging iets mis. Probeer opnieuw.";
