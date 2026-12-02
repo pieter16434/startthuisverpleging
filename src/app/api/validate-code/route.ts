@@ -4,6 +4,7 @@ import { createServiceClient } from '@/lib/supabase/server'
 
 const REFERRAL_CODE = (process.env.REFERRAL_CODE ?? 'VRIEND20').toUpperCase()
 const PROMO_CODES: Record<string, number> = { START50: 50 }
+const ONE_TIME_FIXED_CODES: Record<string, number> = { BRAM: 200 }
 
 export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get('code')?.trim().toUpperCase()
@@ -15,6 +16,18 @@ export async function GET(req: NextRequest) {
 
   if (PROMO_CODES[code] !== undefined) {
     return NextResponse.json({ valid: true, type: 'promo', discount_pct: PROMO_CODES[code] })
+  }
+
+  if (ONE_TIME_FIXED_CODES[code] !== undefined) {
+    const supabase = createServiceClient()
+    const { data: usedOrder } = await supabase
+      .from('orders')
+      .select('id')
+      .eq('discount_code', code)
+      .eq('status', 'paid')
+      .maybeSingle()
+    if (usedOrder) return NextResponse.json({ valid: false })
+    return NextResponse.json({ valid: true, type: 'one_time_fixed', fixed_price_cents: ONE_TIME_FIXED_CODES[code] })
   }
 
   const supabase = createServiceClient()

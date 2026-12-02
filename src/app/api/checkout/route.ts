@@ -7,6 +7,7 @@ import { sendMetaEvent } from '@/lib/meta/capi'
 
 const REFERRAL_CODE = (process.env.REFERRAL_CODE ?? 'VRIEND20').toUpperCase()
 const PROMO_DISCOUNTS: Record<string, number> = { START50: 50 }
+const ONE_TIME_FIXED_CODES: Record<string, number> = { BRAM: 200 }
 
 const CheckoutSchema = z.object({
   email: z.string().email(),
@@ -47,7 +48,24 @@ export async function POST(req: NextRequest) {
     let influencerId: string | null = null
 
     if (data.discount_code) {
-      if (PROMO_DISCOUNTS[data.discount_code] !== undefined) {
+      if (ONE_TIME_FIXED_CODES[data.discount_code] !== undefined) {
+        // Eenmalige vaste-prijs code (bv. BRAM → €2)
+        const { data: usedOrder } = await supabase
+          .from('orders')
+          .select('id')
+          .eq('discount_code', data.discount_code)
+          .eq('status', 'paid')
+          .maybeSingle()
+        if (usedOrder) {
+          return NextResponse.json(
+            { error: 'Deze kortingscode is al gebruikt en kan niet opnieuw worden gebruikt' },
+            { status: 400 }
+          )
+        }
+        applyDiscount = true
+        amountCents = ONE_TIME_FIXED_CODES[data.discount_code]
+        amountEuros = (amountCents / 100).toFixed(2)
+      } else if (PROMO_DISCOUNTS[data.discount_code] !== undefined) {
         // Promotiecode (bv. START50) — geen per-e-mail restrictie
         const pct = PROMO_DISCOUNTS[data.discount_code]
         applyDiscount = true

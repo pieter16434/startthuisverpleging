@@ -3142,6 +3142,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const REFERRAL_CODE = "VRIEND20";
   let discountApplied = false;
   let appliedCode = "";
+  let appliedFixedPrice = null; // vaste prijs in eurocents voor one_time_fixed codes
 
   function openModal() {
     overlay.classList.add("open");
@@ -3154,6 +3155,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Reset staat
     discountApplied = false;
     appliedCode = "";
+    appliedFixedPrice = null;
     document.getElementById("co-digital-consent").checked = false;
     document.getElementById("co-consent").checked = false;
     document.getElementById("co-coupon").value = "";
@@ -3212,15 +3214,25 @@ document.addEventListener('DOMContentLoaded', function() {
       const res = await fetch("/api/validate-code?code=" + encodeURIComponent(code));
       const data = await res.json();
       if (data.valid) {
-        const pct = data.discount_pct ?? 20;
-        const priceDisp  = pct === 50 ? DISC50_DISP  : DISC_DISP;
         discountApplied = true;
         appliedCode = code;
         input.style.borderColor = "var(--green)";
         msg.className = "co-coupon-msg ok";
-        msg.textContent = `✓ ${pct}% korting toegepast — je betaalt €${priceDisp}`;
-        submitBtn.textContent = `Betaal €${priceDisp} met Bancontact of kaart`;
-        coLabel.innerHTML = `Bestelling · <s style="opacity:0.55;font-size:13px;">€${BASE_DISP}</s> <strong style="color:#2A3D2E;">€${priceDisp}</strong> <span style="background:#2A3D2E;color:#E8D08A;font-size:10px;padding:2px 7px;border-radius:4px;margin-left:4px;font-family:var(--font-mono);">${code} −${pct}%</span>`;
+        if (data.type === 'one_time_fixed') {
+          const fixedEuros = (data.fixed_price_cents / 100).toFixed(2).replace('.', ',');
+          const fixedDisp = fixedEuros.endsWith(',00') ? fixedEuros.slice(0, -3) : fixedEuros;
+          appliedFixedPrice = data.fixed_price_cents;
+          msg.textContent = `✓ Persoonlijke code toegepast — je betaalt €${fixedDisp}`;
+          submitBtn.textContent = `Betaal €${fixedDisp} met Bancontact of kaart`;
+          coLabel.innerHTML = `Bestelling · <s style="opacity:0.55;font-size:13px;">€${BASE_DISP}</s> <strong style="color:#2A3D2E;">€${fixedDisp}</strong> <span style="background:#2A3D2E;color:#E8D08A;font-size:10px;padding:2px 7px;border-radius:4px;margin-left:4px;font-family:var(--font-mono);">${code}</span>`;
+        } else {
+          appliedFixedPrice = null;
+          const pct = data.discount_pct ?? 20;
+          const priceDisp  = pct === 50 ? DISC50_DISP  : DISC_DISP;
+          msg.textContent = `✓ ${pct}% korting toegepast — je betaalt €${priceDisp}`;
+          submitBtn.textContent = `Betaal €${priceDisp} met Bancontact of kaart`;
+          coLabel.innerHTML = `Bestelling · <s style="opacity:0.55;font-size:13px;">€${BASE_DISP}</s> <strong style="color:#2A3D2E;">€${priceDisp}</strong> <span style="background:#2A3D2E;color:#E8D08A;font-size:10px;padding:2px 7px;border-radius:4px;margin-left:4px;font-family:var(--font-mono);">${code} −${pct}%</span>`;
+        }
       } else {
         discountApplied = false;
         appliedCode = "";
@@ -3301,7 +3313,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       // Meta Pixel — InitiateCheckout (browser-side, vóór redirect)
       if (__metaConsented() && typeof fbq === 'function') {
-        var checkoutValue = discountApplied ? (parseFloat(DISC_DISP) || 36) : (parseFloat(BASE_DISP) || 45);
+        var checkoutValue = appliedFixedPrice != null ? (appliedFixedPrice / 100) : discountApplied ? (parseFloat(DISC_DISP) || 36) : (parseFloat(BASE_DISP) || 45);
         fbq('track', 'InitiateCheckout', {
           value: checkoutValue, currency: 'EUR',
           content_ids: ['gids-zelfstandig-thuisverpleegkundige'], num_items: 1
@@ -3320,7 +3332,12 @@ document.addEventListener('DOMContentLoaded', function() {
       errorBox.textContent = err.message || "Er ging iets mis. Probeer opnieuw.";
       errorBox.className = "co-error visible";
       submitBtn.disabled = false;
-      submitBtn.textContent = discountApplied ? `Betaal €${DISC_DISP} met Bancontact of kaart` : `Betaal €${BASE_DISP} met Bancontact of kaart`;
+      if (appliedFixedPrice != null) {
+        const fp = (appliedFixedPrice / 100).toFixed(2).replace('.', ',');
+        submitBtn.textContent = `Betaal €${fp.endsWith(',00') ? fp.slice(0,-3) : fp} met Bancontact of kaart`;
+      } else {
+        submitBtn.textContent = discountApplied ? `Betaal €${DISC_DISP} met Bancontact of kaart` : `Betaal €${BASE_DISP} met Bancontact of kaart`;
+      }
     }
   });
 
