@@ -1385,13 +1385,15 @@
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     padding: 20px;
     z-index: 1000;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .co-overlay.open {
     opacity: 1;
@@ -1407,6 +1409,8 @@
     transform: translateY(16px);
     transition: transform 0.25s ease;
     box-shadow: 0 40px 80px -20px rgba(26,26,23,0.35);
+    margin: auto;
+    flex-shrink: 0;
   }
   .co-overlay.open .co-modal { transform: translateY(0); }
   .co-close {
@@ -1572,7 +1576,8 @@
   .co-coupon-msg.ok { color: var(--green); display: block; }
   .co-coupon-msg.err { color: #b91c1c; display: block; }
   @media (max-width: 520px) {
-    .co-modal { padding: 28px 20px; }
+    .co-overlay { padding: 12px; }
+    .co-modal { padding: 24px 16px; border-radius: 12px; }
     .co-row { grid-template-columns: 1fr; }
   }
 
