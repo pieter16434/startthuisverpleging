@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 import { resend } from '@/lib/resend/client'
 import { renderConfirmationEmail } from '@/lib/affiliate/email'
+import { AFFILIATE_FROM } from '@/lib/affiliate/sender'
 
 export const dynamic = 'force-dynamic'
 
@@ -83,7 +84,7 @@ export async function POST(req: NextRequest) {
   }
 
   const result = await resend.emails.send({
-    from: process.env.RESEND_FROM_EMAIL!,
+    from: AFFILIATE_FROM,
     to: data.email,
     subject: 'Bevestig je inschrijving voor de Voordeellijst',
     html: renderConfirmationEmail({ email: data.email, firstName: data.first_name }),

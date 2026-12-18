@@ -7,6 +7,7 @@ import { getAdminSession } from '@/lib/admin/auth'
 import { resend } from '@/lib/resend/client'
 import { renderCampaignEmail } from '@/lib/affiliate/email'
 import { buildUnsubscribeUrl } from '@/lib/affiliate/tokens'
+import { AFFILIATE_FROM } from '@/lib/affiliate/sender'
 
 const Schema = z.object({
   action: z.enum(['preview', 'test', 'send']),
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? 'Ongeldige invoer.' }, { status: 400 })
   }
   const input = parsed.data
-  const from = process.env.RESEND_FROM_EMAIL!
+  const from = AFFILIATE_FROM
 
   if (input.action === 'preview') {
     const html = renderCampaignEmail(input, { email: 'voorbeeld@example.com', firstName: 'Sarah' })

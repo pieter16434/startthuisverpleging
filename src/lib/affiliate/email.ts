@@ -99,8 +99,8 @@ export function renderCampaignEmail(input: CampaignInput, recipient: { email: st
       Je ontvangt deze mail omdat je je inschreef voor de Voordeellijst van startthuisverpleging.be.<br>
       <a href="${buildUnsubscribeUrl(recipient.email)}" style="color:#8A9588;text-decoration:underline;">Uitschrijven</a>
       &nbsp;·&nbsp; we wissen dan je gegevens.
-      &nbsp;·&nbsp; <a href="mailto:hallo@startthuisverpleging.be" style="color:#8A9588;">hallo@startthuisverpleging.be</a>
     </p>
+    <p style="margin:6px 0 0;font-size:12px;line-height:1.7;color:#8A9588;">Je kan niet antwoorden op deze mail.</p>
     <p style="margin:10px 0 0;font-size:11px;line-height:1.6;color:#A8AFA6;">Vitalion Ascent BV · Elfenbergstraat 31, 3511 Kuringen · BE 1023.728.595</p>`
 
   return shell({ preheader: input.preheader, inner, footer })
@@ -120,7 +120,7 @@ export function renderConfirmationEmail(recipient: { email: string; firstName: s
 
   const footer = `
     <p style="margin:0;font-size:12px;line-height:1.7;color:#8A9588;">
-      startthuisverpleging.be &nbsp;·&nbsp; <a href="mailto:hallo@startthuisverpleging.be" style="color:#8A9588;">hallo@startthuisverpleging.be</a>
+      startthuisverpleging.be &nbsp;·&nbsp; Je kan niet antwoorden op deze mail.
     </p>`
 
   return shell({ preheader: 'Eén klik om je inschrijving te bevestigen.', inner, footer })
