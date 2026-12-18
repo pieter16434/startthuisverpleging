@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'crypto'
 
 const SECRET = process.env.UNSUBSCRIBE_SECRET ?? 'fallback-change-in-production'
-const BASE_URL = 'https://startthuisverpleging.be'
+const BASE_URL = 'https://www.startthuisverpleging.be'
 
 type Purpose = 'confirm' | 'unsubscribe'
 
