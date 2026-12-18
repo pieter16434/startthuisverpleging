@@ -2664,6 +2664,196 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 </style>
 
+<!-- ==================== VOORDEELLIJST ==================== -->
+<section id="voordeellijst" aria-labelledby="vl-heading" style="background:var(--cream-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(64px,8vw,112px) 0;">
+  <div class="wrap">
+    <div class="vl-grid">
+
+      <div class="vl-copy">
+        <h2 class="vl-title" id="vl-heading">Samen krijgen we kortingen die je alleen niet krijgt</h2>
+        <p class="vl-lede">
+          Een winkel geeft jou als enkele klant zelden korting. Aan een hele lijst verpleegkundigen geven leveranciers sneller iets. Daarom vragen wij hen wat ze willen doen voor onze lijst: voor spullen die je in je werk gebruikt, en voor gewone dingen waar je toch al geld aan uitgeeft.
+        </p>
+        <ul class="vl-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Gratis</strong> en vrijblijvend. Je hoeft nergens iets te kopen, ook de gids niet.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Alleen een mail bij een echte deal.</strong> Geen nieuwsbrief en geen vulling.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Uitschrijven in één klik.</strong> Dan wissen we je gegevens.</span></li>
+        </ul>
+      </div>
+
+      <figure class="vl-mail-wrap">
+        <div class="vl-mail" aria-hidden="true">
+          <div class="vl-mail-head">
+            <span class="vl-mail-brand">start<span>thuisverpleging</span></span>
+            <span class="vl-mail-list">De Voordeellijst</span>
+          </div>
+          <div class="vl-mail-body">
+            <p>Hoi Sarah,</p>
+            <p class="vl-mail-deal">20% korting op werkschoenen</p>
+            <p>Een leverancier gaf onze lijst een speciale prijs. Zo gebruik je de korting:</p>
+            <span class="vl-mail-btn">Bekijk de deal</span>
+          </div>
+          <div class="vl-mail-foot">Uitschrijven · we wissen dan je gegevens</div>
+        </div>
+        <figcaption>Zo ziet een mail eruit. Dit is een voorbeeld, geen echte aanbieding.</figcaption>
+      </figure>
+
+      <div class="vl-card" id="vl-card">
+        <h3 class="vl-card-title">Zet me op de lijst</h3>
+        <ol class="vl-steps">
+          <li>Je vult je naam en e-mailadres in.</li>
+          <li>Je bevestigt je inschrijving via een mail.</li>
+          <li>Je krijgt een mail wanneer er een deal is.</li>
+        </ol>
+
+        <form id="vl-form" style="display:flex;flex-direction:column;gap:6px;" onsubmit="handleVoordeelSubmit(event)" novalidate>
+          <div style="display:none;" aria-hidden="true">
+            <input name="website" id="vl-hp" tabindex="-1" autocomplete="off" value="">
+          </div>
+
+          <label class="vl-label" for="vl-first-name">Voornaam</label>
+          <input class="vl-input" type="text" id="vl-first-name" required autocomplete="given-name" placeholder="Jouw voornaam">
+
+          <label class="vl-label" for="vl-email" style="margin-top:8px;">E-mailadres</label>
+          <input class="vl-input" type="email" id="vl-email" required autocomplete="email" placeholder="jouw@email.be">
+
+          <button type="submit" id="vl-submit-btn" class="vl-submit">Schrijf mij in</button>
+          <p id="vl-error" class="vl-error" role="alert" style="display:none;"></p>
+          <p class="vl-fine">Je krijgt eerst een bevestigingsmail. Meer info in ons <a href="/privacy">privacybeleid</a>.</p>
+        </form>
+
+        <div id="vl-success" role="status" style="display:none;">
+          <p class="vl-ok-title">Bijna klaar</p>
+          <p class="vl-ok-text">We stuurden je een mail met een bevestigingslink. Klik erop om je inschrijving af te ronden. Zie je niets? Kijk even in je spam.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .vl-grid {
+    display: grid; grid-template-columns: 1fr; gap: 40px;
+    grid-template-areas: "copy" "card" "mail";
+  }
+  @media (min-width: 960px) {
+    .vl-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: 72px; row-gap: 48px;
+      grid-template-areas: "copy card" "mail card";
+    }
+  }
+  .vl-copy { grid-area: copy; }
+  .vl-mail-wrap { grid-area: mail; margin: 0; }
+  .vl-card { grid-area: card; align-self: start; }
+  @media (min-width: 960px) { .vl-card { position: sticky; top: 110px; } }
+
+  .vl-title {
+    font-family: var(--font-display); font-weight: 400; color: var(--green);
+    font-size: clamp(32px, 4.6vw, 54px); line-height: 1.06; letter-spacing: -0.02em;
+    max-width: 19ch; margin: 0 0 24px; text-wrap: balance;
+  }
+  .vl-lede { font-size: 18px; line-height: 1.6; color: var(--ink-soft); max-width: 60ch; margin: 0 0 28px; }
+  .vl-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 60ch; }
+  .vl-checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+  .vl-checks svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--green); }
+  .vl-checks strong { color: var(--ink); }
+
+  /* Voorbeeldmail met ticketrand */
+  .vl-mail-wrap figcaption { margin-top: 18px; font-size: 13px; line-height: 1.5; color: var(--ink-mute); max-width: 44ch; }
+  .vl-mail {
+    --notch-y: 62px;
+    max-width: 440px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    -webkit-mask:
+      radial-gradient(circle 11px at 0 calc(100% - var(--notch-y)), transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 11px at 100% calc(100% - var(--notch-y)), transparent 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 11px at 0 calc(100% - var(--notch-y)), transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 11px at 100% calc(100% - var(--notch-y)), transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+  @media (min-width: 960px) { .vl-mail { transform: rotate(-1.4deg); transform-origin: left center; } }
+  .vl-mail-head { background: var(--green); padding: 16px 22px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .vl-mail-brand { font-family: var(--font-display); font-weight: 700; font-size: 17px; color: #fff; }
+  .vl-mail-brand span { color: var(--butter); }
+  .vl-mail-list { font-size: 12px; letter-spacing: 0.04em; color: rgba(232,208,138,0.9); }
+  .vl-mail-body { padding: 22px 22px 24px; }
+  .vl-mail-body p { margin: 0 0 12px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+  .vl-mail-body .vl-mail-deal { font-family: var(--font-display); font-size: 25px; line-height: 1.2; color: var(--green); margin: 2px 0 12px; }
+  .vl-mail-btn { display: inline-block; margin-top: 4px; background: var(--green); color: var(--butter); font-size: 14px; font-weight: 700; padding: 11px 20px; border-radius: 8px; }
+  .vl-mail-foot { height: var(--notch-y); box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-top: 2px dashed var(--line); font-size: 12px; color: var(--sage); padding: 0 20px; text-align: center; }
+
+  /* Inschrijfkaart */
+  .vl-card { background: var(--green); color: var(--cream-soft); border-radius: 18px; padding: clamp(26px, 3.6vw, 38px); }
+  .vl-card-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3vw, 32px); line-height: 1.15; margin: 0 0 18px; color: #fff; }
+  .vl-steps { margin: 0 0 26px; padding: 0; list-style: none; counter-reset: vl; display: grid; gap: 12px; }
+  .vl-steps li { counter-increment: vl; display: flex; gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.45; color: rgba(247,243,234,0.88); }
+  .vl-steps li::before {
+    content: counter(vl); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--butter); color: var(--green);
+    font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; transform: translateY(2px);
+  }
+  .vl-label { font-size: 13px; font-weight: 600; color: rgba(247,243,234,0.9); }
+  .vl-input {
+    width: 100%; padding: 13px 14px; border-radius: 8px; border: 1.5px solid transparent;
+    background: #fff; color: var(--ink); font-size: 16px; box-sizing: border-box; font-family: inherit;
+  }
+  .vl-input:focus-visible { outline: 3px solid var(--butter); outline-offset: 2px; }
+  .vl-submit {
+    margin-top: 16px; background: var(--butter); color: var(--green); border: none; border-radius: 8px;
+    padding: 15px 20px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+  .vl-submit:hover:not(:disabled) { background: #F0DA9C; }
+  .vl-submit:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .vl-submit:disabled { opacity: 0.65; cursor: default; }
+  .vl-error { margin: 6px 0 0; font-size: 14px; color: #FFC4B0; }
+  .vl-fine { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: rgba(247,243,234,0.72); }
+  .vl-fine a { color: rgba(247,243,234,0.85); text-decoration: underline; text-underline-offset: 2px; }
+  .vl-ok-title { font-family: var(--font-display); font-size: 26px; margin: 0 0 10px; color: #fff; }
+  .vl-ok-text { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(247,243,234,0.9); }
+</style>
+
+<script>
+  async function handleVoordeelSubmit(e) {
+    e.preventDefault();
+    const firstName = document.getElementById('vl-first-name').value.trim();
+    const email = document.getElementById('vl-email').value.trim();
+    const honeypot = document.getElementById('vl-hp').value;
+    const errEl = document.getElementById('vl-error');
+    const btn = document.getElementById('vl-submit-btn');
+
+    errEl.style.display = 'none';
+    if (!firstName || !email) {
+      errEl.textContent = 'Vul je voornaam en e-mailadres in.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Even geduld…';
+    try {
+      const res = await fetch('/api/affiliate/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ first_name: firstName, email: email, website: honeypot }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.ok) {
+        errEl.textContent = json.error || 'Inschrijving mislukt. Probeer opnieuw.';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Schrijf mij in';
+        return;
+      }
+      document.getElementById('vl-form').style.display = 'none';
+      document.getElementById('vl-success').style.display = 'block';
+    } catch (err) {
+      errEl.textContent = 'Verbindingsfout. Probeer opnieuw.';
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Schrijf mij in';
+    }
+  }
+</script>
+
 <!-- ==================== WAITLIST / PRICING ==================== -->
 <section class="section" id="wachtlijst">
   <div class="wrap">

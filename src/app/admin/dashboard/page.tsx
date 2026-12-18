@@ -1,6 +1,7 @@
 ﻿'use client'
 import React, { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
+import AffiliateTab from './AffiliateTab'
 
 const PROVINCES: Record<string, string> = {
   ANT: 'Antwerpen', LIM: 'Limburg', OVL: 'Oost-Vlaanderen',
@@ -67,7 +68,7 @@ function Pill({ active }: { active: boolean }) {
 
 export default function AdminDashboard() {
   const router = useRouter()
-  const [tab, setTab] = useState<'partners' | 'orders' | 'invoicing' | 'emails' | 'influencers' | 'organizations' | 'leads'>('partners')
+  const [tab, setTab] = useState<'partners' | 'orders' | 'invoicing' | 'emails' | 'influencers' | 'organizations' | 'leads' | 'affiliate'>('partners')
   const [partners, setPartners] = useState<Partner[]>([])
   const [orders, setOrders] = useState<Order[]>([])
   const [orderStats, setOrderStats] = useState({ total: 0, revenue: 0, pdfPending: 0, revenueThisMonth: 0, revenueLastMonth: 0 })
@@ -793,7 +794,11 @@ export default function AdminDashboard() {
               </span>
             )}
           </button>
+          <button style={tabStyle('affiliate')} onClick={() => setTab('affiliate')}>Voordeellijst</button>
         </div>
+
+        {/* ── TAB: VOORDEELLIJST ── */}
+        {tab === 'affiliate' && <AffiliateTab />}
 
         {/* ── TAB: PARTNERS ── */}
         {tab === 'partners' && (
