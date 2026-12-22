@@ -3432,8 +3432,8 @@ document.addEventListener('DOMContentLoaded', function() {
           submitBtn.textContent = `Betaal €${fixedDisp} met Bancontact of kaart`;
           coLabel.innerHTML = `Bestelling · <s style="opacity:0.55;font-size:13px;">€${BASE_DISP}</s> <strong style="color:#2A3D2E;">€${fixedDisp}</strong> <span style="background:#2A3D2E;color:#E8D08A;font-size:10px;padding:2px 7px;border-radius:4px;margin-left:4px;font-family:var(--font-mono);">${code}</span>`;
         } else {
-          appliedFixedPrice = null;
           const pct = data.discount_pct ?? 20;
+          appliedFixedPrice = pct === 50 ? DISC50_CENTS : null;
           const priceDisp  = pct === 50 ? DISC50_DISP  : DISC_DISP;
           msg.textContent = `✓ ${pct}% korting toegepast — je betaalt €${priceDisp}`;
           submitBtn.textContent = `Betaal €${priceDisp} met Bancontact of kaart`;

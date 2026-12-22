@@ -1,9 +1,9 @@
 export const dynamic = 'force-dynamic'
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
+import { getPromoPct } from '@/lib/discounts/promo'
 
 const REFERRAL_CODE = (process.env.REFERRAL_CODE ?? 'VRIEND20').toUpperCase()
-const PROMO_CODES: Record<string, number> = { START50: 50 }
 const ONE_TIME_FIXED_CODES: Record<string, number> = { BRAM: 200 }
 
 export async function GET(req: NextRequest) {
@@ -14,8 +14,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ valid: true, type: 'referral', discount_pct: 20 })
   }
 
-  if (PROMO_CODES[code] !== undefined) {
-    return NextResponse.json({ valid: true, type: 'promo', discount_pct: PROMO_CODES[code] })
+  const promoPct = getPromoPct(code)
+  if (promoPct !== null) {
+    return NextResponse.json({ valid: true, type: 'promo', discount_pct: promoPct })
   }
 
   if (ONE_TIME_FIXED_CODES[code] !== undefined) {

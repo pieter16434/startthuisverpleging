@@ -4,9 +4,9 @@ import { createServiceClient } from '@/lib/supabase/server'
 import { z } from 'zod'
 import { trackInitiateCheckout } from '@/lib/tiktok/events'
 import { sendMetaEvent } from '@/lib/meta/capi'
+import { getPromoPct } from '@/lib/discounts/promo'
 
 const REFERRAL_CODE = (process.env.REFERRAL_CODE ?? 'VRIEND20').toUpperCase()
-const PROMO_DISCOUNTS: Record<string, number> = { START50: 50 }
 const ONE_TIME_FIXED_CODES: Record<string, number> = { BRAM: 200 }
 
 const CheckoutSchema = z.object({
@@ -48,6 +48,7 @@ export async function POST(req: NextRequest) {
     let influencerId: string | null = null
 
     if (data.discount_code) {
+      const promoPct = getPromoPct(data.discount_code)
       if (ONE_TIME_FIXED_CODES[data.discount_code] !== undefined) {
         // Eenmalige vaste-prijs code (bv. BRAM → €2)
         const { data: usedOrder } = await supabase
@@ -65,9 +66,9 @@ export async function POST(req: NextRequest) {
         applyDiscount = true
         amountCents = ONE_TIME_FIXED_CODES[data.discount_code]
         amountEuros = (amountCents / 100).toFixed(2)
-      } else if (PROMO_DISCOUNTS[data.discount_code] !== undefined) {
+      } else if (promoPct !== null) {
         // Promotiecode (bv. START50) — geen per-e-mail restrictie
-        const pct = PROMO_DISCOUNTS[data.discount_code]
+        const pct = promoPct
         applyDiscount = true
         amountCents = Math.round(BASE_CENTS * (1 - pct / 100))
         amountEuros = (amountCents / 100).toFixed(2)
